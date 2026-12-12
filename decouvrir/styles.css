@@ -1,0 +1,2300 @@
+/* Kyridril - Erynd Var : site vitrine. Le « parchemin cartoon » du jeu (panneaux crème bordés de
+   brun, boutons épais qui s'enfoncent, titres blancs au contour sombre) posé sur la nuit violette
+   de la Marche. Voir DESIGN.md. */
+
+@font-face {
+  /* Lilita One (SIL OFL 1.1), réduite au latin et au français : la typo des boutons du jeu. */
+  font-family: 'Erynd Bouton';
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/erynd-bouton.woff2') format('woff2');
+}
+
+:root {
+  --night: #160f1d;
+  --night-2: #1f1529;
+  --night-3: #2a1d38;
+  --parch: #f3e3b5;
+  --parch-hi: #fbf1d3;
+  --parch-lo: #e3c98d;
+  --ink: #3b2416;
+  --ink-soft: #6b4a30;
+  --outline: #2a1b1d;
+  --gold: #f6c343;
+  --gold-deep: #d48a1c;
+  --gold-dark: #8a5310;
+  --red: #c8372c;
+  --violet: #b04cff;
+  --text: #f4ecf7;
+  --dim: #cbbfd6;
+  /* Une couleur par chapitre (les biomes de la Marche) */
+  --c1: #7bd34f;
+  --c2: #49d3e6;
+  --c3: #ff7b2c;
+  --c4: #6fe0a8;
+  --c5: #b765ff;
+  --accent: var(--c1);
+  --display: 'Erynd Bouton', 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --serif: Georgia, 'Times New Roman', serif;
+  --body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1200px;
+  --nav-h: 64px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--night);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + 8px);
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.parch :focus-visible {
+  outline-color: var(--ink);
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--parch);
+  color: var(--ink);
+  font-weight: 700;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+.skip:focus {
+  top: 12px;
+}
+
+/* ─────────────── Type ─────────────── */
+
+/* Le titre du jeu : blanc, gros contour brun, ombre dure dessous (la face des boutons). */
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: #fff;
+  -webkit-text-stroke: 0.16em var(--outline);
+  paint-order: stroke fill;
+  text-shadow: 0 0.09em 0 var(--outline);
+}
+
+h2.title {
+  font-size: clamp(34px, 5.2vw, 64px);
+}
+
+h3.title {
+  font-size: clamp(22px, 2vw, 27px);
+  -webkit-text-stroke-width: 0.14em;
+}
+
+.eyebrow {
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.lead {
+  font-size: clamp(17px, 1.4vw, 20px);
+  color: var(--dim);
+  max-width: 62ch;
+}
+
+.section-head {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.section-head .title {
+  margin-bottom: 18px;
+}
+
+/* ─────────────── Boutons ─────────────── */
+
+.btn {
+  --face: linear-gradient(#fff3c7, #f2d27e);
+  --rim: var(--ink);
+  --depth: #5b3714;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 3px solid var(--rim);
+  border-radius: 14px;
+  background: var(--face);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow:
+    0 5px 0 var(--depth),
+    0 10px 18px rgba(0, 0, 0, 0.35);
+  transform: translateY(0);
+  transition:
+    transform 0.12s var(--ease),
+    box-shadow 0.12s var(--ease),
+    filter 0.2s;
+  cursor: pointer;
+}
+.btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    0 7px 0 var(--depth),
+    0 14px 22px rgba(0, 0, 0, 0.4);
+}
+.btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 var(--depth),
+    0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* « Jouer » : l'or du bouton du jeu, son mot blanc au contour brun */
+.btn-play {
+  --face: linear-gradient(#ffe27a 0%, #f6c343 45%, #e29a22 100%);
+  --depth: #8a5310;
+  color: #fff;
+  -webkit-text-stroke: 0.2em var(--outline);
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 var(--outline);
+  letter-spacing: 0.02em;
+}
+.btn-xl {
+  min-height: 62px;
+  padding: 14px 40px;
+  font-size: 28px;
+  border-radius: 18px;
+}
+.btn-sm {
+  min-height: 42px;
+  padding: 8px 18px;
+  font-size: 19px;
+  box-shadow: 0 4px 0 var(--depth);
+}
+.btn-sm:hover {
+  box-shadow: 0 5px 0 var(--depth);
+}
+.btn-ghost {
+  --face: linear-gradient(#3a2a4a, #2a1d38);
+  --rim: #0d0812;
+  --depth: #0d0812;
+  color: var(--parch-hi);
+}
+.btn[aria-disabled='true'] {
+  cursor: default;
+  filter: saturate(0.4) brightness(0.85);
+}
+.btn[aria-disabled='true']:hover,
+.btn[aria-disabled='true']:active {
+  transform: none;
+  box-shadow:
+    0 5px 0 var(--depth),
+    0 10px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ─────────────── La barre du haut ─────────────── */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 var(--gutter);
+  padding-top: env(safe-area-inset-top, 0px);
+  background: linear-gradient(rgba(22, 15, 29, 0.85), rgba(22, 15, 29, 0));
+  transition: background 0.3s;
+}
+.nav.is-scrolled {
+  background: rgba(22, 15, 29, 0.94);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+@supports (backdrop-filter: blur(8px)) {
+  .nav.is-scrolled {
+    background: rgba(22, 15, 29, 0.8);
+    backdrop-filter: blur(10px);
+  }
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 21px;
+  color: #fff;
+  -webkit-text-stroke: 0.16em var(--outline);
+  paint-order: stroke fill;
+  white-space: nowrap;
+}
+.nav-brand img {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+.nav-links {
+  display: flex;
+  gap: 4px;
+  margin: 0 auto;
+}
+.nav-links a {
+  padding: 8px 11px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--dim);
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.nav-links a:hover,
+.nav-links a.is-active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Le compteur d'arènes : la plaque sombre cerclée d'or du HUD du jeu */
+.hud {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 12px 6px;
+  border: 2px solid var(--gold-deep);
+  border-radius: 12px;
+  background: linear-gradient(#2c2036, #160f1d);
+  box-shadow:
+    inset 0 0 0 2px #0d0812,
+    0 3px 0 #0d0812;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hud-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.hud-num {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--dim);
+}
+.hud-num b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  color: #fff;
+  -webkit-text-stroke: 0.14em var(--outline);
+  paint-order: stroke fill;
+}
+.hud-ch {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--accent);
+  transition: color 0.4s;
+  min-width: 9.5em;
+}
+.hud.is-tick .hud-num b {
+  display: inline-block;
+  animation: tick 0.28s var(--pop);
+}
+@keyframes tick {
+  from {
+    transform: scale(1.35);
+    color: var(--gold);
+  }
+}
+.hud-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.hud-bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+
+/* ─────────────── Bannière ─────────────── */
+
+.hero {
+  position: relative;
+  min-height: min(100svh, 980px);
+  display: grid;
+  align-items: end;
+  padding: calc(var(--nav-h) + 24px) var(--gutter) 40px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero-media,
+.hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.hero-media img {
+  object-fit: cover;
+  object-position: 30% 30%;
+  animation: hero-in 1.6s var(--ease) both;
+}
+@keyframes hero-in {
+  from {
+    transform: scale(1.08);
+    filter: saturate(0.6) brightness(0.6);
+  }
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(22, 15, 29, 0.82) 0%,
+      rgba(22, 15, 29, 0.35) 45%,
+      rgba(22, 15, 29, 0) 70%
+    ),
+    linear-gradient(0deg, var(--night) 0%, rgba(22, 15, 29, 0.6) 22%, rgba(22, 15, 29, 0) 50%);
+}
+.hero-content {
+  max-width: 640px;
+  animation: rise 0.9s 0.25s var(--ease) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.hero-logo img {
+  width: min(520px, 100%);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+}
+.hero-tagline {
+  margin-top: 12px;
+  font-size: clamp(24px, 2.6vw, 34px);
+}
+.hero-tagline span {
+  color: var(--gold);
+}
+.hero-lead {
+  margin-top: 14px;
+  max-width: 52ch;
+  color: #efe6f3;
+  font-size: 18px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 16px;
+  margin-top: 26px;
+  align-items: center;
+}
+.hero-note {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+.hero-stats li {
+  padding: 6px 14px;
+  border: 2px solid rgba(246, 195, 67, 0.55);
+  border-radius: 999px;
+  background: rgba(22, 15, 29, 0.7);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dim);
+}
+.hero-stats b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--gold);
+  margin-right: 2px;
+}
+
+/* Grand écran : le texte passe à droite, le visage d’Erynd reste à découvert. */
+@media (min-width: 1001px) {
+  .hero {
+    justify-items: end;
+  }
+  .hero-content,
+  .hero-stats {
+    width: min(600px, 46vw);
+  }
+  .hero-media img {
+    object-position: 20% 30%;
+  }
+  .hero-shade {
+    background:
+      linear-gradient(
+        270deg,
+        rgba(22, 15, 29, 0.88) 0%,
+        rgba(22, 15, 29, 0.55) 34%,
+        rgba(22, 15, 29, 0) 58%
+      ),
+      linear-gradient(0deg, var(--night) 0%, rgba(22, 15, 29, 0.6) 18%, rgba(22, 15, 29, 0) 42%);
+  }
+}
+
+/* ─────────────── Parchemin (sections claires) ─────────────── */
+
+.parch {
+  position: relative;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 20% 0%, var(--parch-hi), transparent 60%),
+    radial-gradient(ellipse at 90% 100%, var(--parch-lo), transparent 55%), var(--parch);
+  padding: clamp(64px, 9vw, 120px) 0;
+}
+/* Les bords festonnés, comme les panneaux de l'interface du jeu */
+.parch::before,
+.parch::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: radial-gradient(circle at 50% 0, transparent 9px, var(--parch) 10px) 0 0 / 26px 14px
+    repeat-x;
+}
+.parch::before {
+  top: -13px;
+  background: radial-gradient(circle at 50% 100%, var(--parch) 9px, transparent 10px) 0 0 / 26px
+    14px repeat-x;
+}
+.parch::after {
+  bottom: -13px;
+  background: radial-gradient(circle at 50% 0, var(--parch-lo) 9px, transparent 10px) 0 0 / 26px
+    14px repeat-x;
+}
+.parch .eyebrow {
+  color: #80490a;
+}
+.parch .lead,
+.parch p {
+  color: #4a3020;
+}
+
+/* ─────────────── Le récit ─────────────── */
+
+.recit-grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) 1.6fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.recit-erynd img {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  filter: drop-shadow(0 14px 0 rgba(59, 36, 22, 0.18));
+}
+.recit-text .title {
+  margin-bottom: 18px;
+}
+.recit-text p + p {
+  margin-top: 14px;
+}
+.said {
+  margin: 26px 0;
+  padding: 16px 20px;
+  border-left: 5px solid var(--gold-deep);
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 0 12px 12px 0;
+}
+.said p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--ink);
+}
+.said footer {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #80490a;
+}
+
+/* Une capture du jeu dans son cadre : bord brun, ombre dure */
+.shot {
+  border: 3px solid var(--outline);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 8px 0 rgba(0, 0, 0, 0.3),
+    0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.shot img {
+  width: 100%;
+}
+.shot-tilt {
+  transform: rotate(-1.2deg);
+}
+.shot figcaption {
+  padding: 10px 16px;
+  background: #0d0812;
+  color: var(--dim);
+  font-size: 14px;
+}
+
+/* ─────────────── La Marche ─────────────── */
+
+.marche {
+  padding: clamp(80px, 10vw, 130px) 0 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(176, 76, 255, 0.14), transparent 60%), var(--night);
+}
+.marche .section-head {
+  margin-bottom: 40px;
+}
+
+/* Sans JS (ou mouvement réduit) : la carte en bandeau, les cinq chapitres en grille. */
+.marche-stage {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 80px;
+}
+.marche-map {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 3px solid var(--outline);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.marche-map > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.marche-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.marche-route path {
+  fill: none;
+  stroke: #fff6d8;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 14;
+  filter: drop-shadow(0 2px 0 rgba(42, 27, 29, 0.9));
+}
+.marche-route .trail {
+  stroke: var(--gold);
+  stroke-width: 6;
+  stroke-dasharray: 1 1;
+  opacity: 0.95;
+}
+.marche-pin {
+  position: absolute;
+  left: 17%;
+  top: 62%;
+  width: clamp(44px, 5vw, 64px);
+  transform: translate(-50%, -100%);
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.45));
+  display: none;
+}
+.marche-pin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  border: 9px solid transparent;
+  border-top-color: var(--gold-deep);
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+}
+.marche-steps {
+  display: none;
+}
+
+/* Le panneau d'un chapitre : parchemin, sa couleur de biome en liseré */
+.chapter article {
+  position: relative;
+  height: 100%;
+  padding: 14px 18px 18px;
+  border: 3px solid var(--outline);
+  border-radius: 16px;
+  background: linear-gradient(var(--parch-hi), var(--parch));
+  color: var(--ink);
+  box-shadow:
+    inset 0 -6px 0 var(--ch),
+    0 8px 0 rgba(0, 0, 0, 0.35);
+}
+.chapter-shot {
+  margin: 0 0 12px;
+  border: 3px solid var(--outline);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+}
+.chapter-shot img {
+  width: 100%;
+  aspect-ratio: 1100 / 507;
+  object-fit: cover;
+}
+.chapter-num {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.chapter-num span {
+  display: inline-block;
+  padding: 2px 9px;
+  margin-right: 6px;
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  background: var(--ch);
+  color: var(--outline);
+}
+.chapter .title {
+  margin-top: 8px;
+  font-size: clamp(26px, 2.4vw, 32px);
+}
+.chapter-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+.chapter-biomes {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.foes {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 10px 0 6px;
+  height: 64px;
+}
+.foes li {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.foes img {
+  max-height: 100%;
+  width: auto;
+  filter: drop-shadow(0 3px 0 rgba(59, 36, 22, 0.25));
+  transition: transform 0.25s var(--pop);
+}
+.foes img:hover {
+  transform: translateY(-4px) scale(1.08);
+}
+.chapter-boss {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.chapter-boss b {
+  color: var(--ink);
+}
+
+/* Avec JS : la scène tient l'écran, la carte glisse d'une contrée à l'autre. */
+.js:not(.rm) .marche-track {
+  /* onze étapes : cinq chapitres, cinq antres, la victoire (JS : --steps) */
+  height: calc(100vh + var(--steps, 11) * 72vh);
+  height: calc(100svh + var(--steps, 11) * 72svh);
+}
+.js:not(.rm) .marche-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+}
+.js:not(.rm) .marche-map {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  overflow: visible;
+}
+.js:not(.rm) .marche-map > img,
+.js:not(.rm) .marche-route {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--mw);
+  height: var(--mh);
+  max-width: none;
+  object-fit: fill;
+  transform: translate3d(var(--mx, 0), var(--my, 0), 0);
+  will-change: transform;
+}
+.js:not(.rm) .marche-pin {
+  display: block;
+  left: 0;
+  top: 0;
+  transform: translate3d(calc(var(--px, 0px) - 50%), calc(var(--py, 0px) - 100%), 0);
+  transition: none;
+  animation: bob 1.4s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  to {
+    margin-top: -6px;
+  }
+}
+.js:not(.rm) .marche-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(22, 15, 29, 0.78) 0%,
+      rgba(22, 15, 29, 0.2) 42%,
+      rgba(22, 15, 29, 0) 60%
+    ),
+    linear-gradient(0deg, rgba(22, 15, 29, 0.5), rgba(22, 15, 29, 0) 30%),
+    linear-gradient(180deg, var(--night) 0, rgba(22, 15, 29, 0) 14%);
+}
+.js:not(.rm) .chapters {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  top: calc(var(--nav-h) + 24px);
+  bottom: 40px;
+  width: min(430px, 40vw);
+  display: block;
+}
+.js:not(.rm) .chapter {
+  position: absolute;
+  inset: auto 0 0;
+  max-height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(30px) rotate(-1.5deg) scale(0.96);
+  transition:
+    opacity 0.35s,
+    transform 0.5s var(--pop),
+    visibility 0s 0.35s;
+}
+.js:not(.rm) .chapter.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.35s,
+    transform 0.5s var(--pop),
+    visibility 0s;
+}
+.js:not(.rm) .chapter.is-past {
+  transform: translateY(-30px) rotate(1.5deg) scale(0.96);
+}
+.js:not(.rm) .marche-steps {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter);
+  bottom: 40px;
+  display: flex;
+  gap: 8px;
+}
+.marche-steps li {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--outline);
+  border-radius: 50%;
+  background: #2c2036;
+  color: var(--dim);
+  font-family: var(--display);
+  font-size: 15px;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.3s var(--pop);
+}
+.marche-steps li.is-on {
+  background: var(--accent);
+  color: var(--outline);
+  transform: scale(1.18);
+}
+.marche-steps li.is-done {
+  background: var(--gold);
+  color: var(--outline);
+}
+.marche-steps li.is-lord {
+  width: 30px;
+  height: 30px;
+  margin: 5px 2px;
+  border-radius: 7px;
+  font-size: 0;
+  transform: rotate(45deg);
+  background: #3a1d1d;
+}
+.marche-steps li.is-lord.is-on {
+  background: var(--red);
+  transform: rotate(45deg) scale(1.25);
+}
+.marche-steps li.is-lord.is-done {
+  background: var(--gold-deep);
+}
+.marche-steps li.is-win.is-on {
+  background: var(--gold);
+}
+
+/* ─────────────── Le combat ─────────────── */
+
+.combat {
+  padding: clamp(80px, 10vw, 130px) 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(255, 123, 44, 0.12), transparent 55%), var(--night-2);
+}
+.combat .section-head {
+  margin-bottom: 36px;
+}
+.shot-wide {
+  max-width: var(--max);
+  margin: 0 auto;
+  width: calc(100% - 2 * var(--gutter));
+}
+.moves {
+  max-width: var(--max);
+  margin: 40px auto 0;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.move {
+  position: relative;
+  padding: 18px;
+  border: 3px solid #0d0812;
+  border-radius: 16px;
+  background: linear-gradient(var(--night-3), #1d1428);
+  box-shadow: 0 6px 0 #0d0812;
+}
+.move > img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  transition: transform 0.25s var(--pop);
+}
+.move:hover > img {
+  transform: scale(1.12) rotate(-6deg);
+}
+.move p {
+  margin-top: 8px;
+  color: var(--dim);
+  font-size: 15px;
+}
+.shields {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin-top: 12px;
+  height: 40px;
+}
+.shields img {
+  max-height: 40px;
+  width: auto;
+}
+.powers {
+  max-width: var(--max);
+  margin: 40px auto 0;
+  padding: 26px clamp(18px, 3vw, 36px);
+  width: calc(100% - 2 * var(--gutter));
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+  align-items: center;
+  border: 3px solid var(--outline);
+  border-radius: 18px;
+  background: linear-gradient(var(--parch-hi), var(--parch));
+  color: var(--ink);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4);
+}
+.powers p {
+  margin-top: 10px;
+  color: #4a3020;
+}
+.powers-list {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+}
+.powers-list li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--ink);
+}
+.powers-list img {
+  width: clamp(70px, 9vw, 110px);
+  animation: spin-in 6s linear infinite;
+}
+.powers-list li:nth-child(2) img {
+  animation-delay: -2s;
+}
+.powers-list li:nth-child(3) img {
+  animation-delay: -4s;
+}
+@keyframes spin-in {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ─────────────── Les seigneurs : le moment signé ─────────────── */
+
+.lords-head {
+  margin: 70px 0 24px;
+  font-size: clamp(30px, 4vw, 48px);
+}
+.lords-list {
+  display: grid;
+  gap: 24px;
+}
+.lord {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: end;
+  min-height: 460px;
+  border: 3px solid var(--outline);
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0d0812;
+}
+.lord-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  filter: saturate(0.85) brightness(0.55);
+}
+.lord::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(13, 8, 18, 0.9) 0%, rgba(13, 8, 18, 0) 30%),
+    radial-gradient(
+      ellipse at 72% 60%,
+      color-mix(in srgb, var(--ch) 35%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(13, 8, 18, 0.92) 0%,
+      rgba(13, 8, 18, 0.55) 50%,
+      rgba(13, 8, 18, 0.1) 100%
+    );
+}
+.lord-body {
+  padding: clamp(22px, 3vw, 44px);
+  align-self: center;
+}
+.lord-arena {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  background: var(--ch);
+  color: var(--outline);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lord .title {
+  margin-top: 12px;
+  font-size: clamp(34px, 4.6vw, 62px);
+}
+.lord-epithet {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  font-size: 19px;
+  color: var(--gold);
+}
+/* La boîte de dialogue des boss du jeu : encart sombre, onglet violet au nom */
+.talk {
+  position: relative;
+  margin-top: 22px;
+  max-width: 540px;
+  padding: 22px 20px 16px;
+  border: 2px solid var(--gold-deep);
+  border-radius: 12px;
+  background: rgba(13, 8, 18, 0.88);
+  box-shadow:
+    inset 0 0 0 2px #0d0812,
+    0 6px 0 rgba(0, 0, 0, 0.4);
+}
+.talk-name {
+  position: absolute;
+  left: 14px;
+  top: -14px;
+  padding: 3px 12px;
+  border: 2px solid #0d0812;
+  border-radius: 8px;
+  background: linear-gradient(#8b3fc4, #5d2390);
+  color: #fff;
+  font-family: var(--display);
+  font-size: 15px;
+}
+.talk-erynd .talk-name {
+  background: linear-gradient(#e29a22, #a8630f);
+}
+.talk-line {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: #f7eedc;
+  min-height: 3em;
+}
+.talk-line .caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.1em;
+  background: var(--gold);
+  animation: caret 0.7s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.lord-kit {
+  margin-top: 16px;
+  max-width: 50ch;
+  color: var(--dim);
+  font-size: 15px;
+}
+.lord-figure {
+  align-self: end;
+  justify-self: center;
+  max-height: 440px;
+  width: auto;
+  margin: 20px 10px 0;
+  filter: drop-shadow(0 10px 0 rgba(0, 0, 0, 0.45));
+}
+.lord-victory {
+  grid-template-columns: 1fr;
+}
+.lord-victory .title {
+  font-size: clamp(54px, 9vw, 120px);
+  color: var(--gold);
+}
+.lord-victory::before {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(246, 195, 67, 0.25), transparent 60%),
+    linear-gradient(90deg, rgba(13, 8, 18, 0.8) 0%, rgba(13, 8, 18, 0.3) 70%);
+}
+.lord-victory .lord-bg {
+  filter: brightness(0.8);
+}
+.gates,
+.bang {
+  display: none;
+}
+
+/* Avec JS : la dixième arène de chaque chapitre prend toute la scène ; ses portes claquent. */
+.js:not(.rm) .lords-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+.js:not(.rm) .lords-list {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.js:not(.rm) .lord {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  padding: var(--nav-h) max(var(--gutter), calc((100vw - 1320px) / 2)) 70px;
+  visibility: hidden;
+}
+.js:not(.rm) .lord.is-on {
+  visibility: visible;
+  pointer-events: auto;
+}
+.js:not(.rm) .lord-figure {
+  max-height: min(74vh, 700px);
+  margin: 0;
+  transform-origin: 50% 100%;
+}
+.js:not(.rm) .lord.is-on .lord-figure {
+  animation: lord-in 0.7s 0.18s var(--pop) both;
+}
+.js:not(.rm) .lord.is-on .lord-body > * {
+  animation: rise 0.5s var(--ease) both;
+}
+.js:not(.rm) .lord.is-on .lord-body > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+.js:not(.rm) .lord.is-on .lord-body > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+.js:not(.rm) .lord.is-on .lord-body > :nth-child(4) {
+  animation-delay: 0.2s;
+}
+.js:not(.rm) .lord.is-on .lord-body > :nth-child(5) {
+  animation-delay: 0.3s;
+}
+@keyframes lord-in {
+  0% {
+    opacity: 0;
+    transform: translateY(40%) scale(0.9, 1.1);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-3%) scale(1.06, 0.94);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Les portes : deux herses de fer qui claquent au milieu de l'écran */
+.js:not(.rm) .gates {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.gate {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 86px, #1a1012 86px 104px),
+    repeating-linear-gradient(
+      90deg,
+      #4a3a3e 0 6px,
+      #6c5a5c 6px 14px,
+      #2a1b1d 14px 20px,
+      transparent 20px 52px
+    ),
+    linear-gradient(rgba(13, 8, 18, 0.9), rgba(13, 8, 18, 0.95));
+  border: 4px solid var(--outline);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+  transition: transform 0.42s var(--ease);
+}
+.gate-l {
+  left: 0;
+  transform: translateX(-102%);
+}
+.gate-r {
+  right: 0;
+  transform: translateX(102%);
+}
+.marche-stage.is-shut .gate {
+  transform: translateX(0);
+  transition-duration: 0.16s;
+  transition-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+}
+.marche-stage.is-shaking .lords-list,
+.marche-stage.is-shaking .marche-map {
+  animation: shake 0.32s linear;
+}
+@keyframes shake {
+  20% {
+    transform: translate(-8px, 4px);
+  }
+  40% {
+    transform: translate(7px, -5px);
+  }
+  60% {
+    transform: translate(-5px, 3px);
+  }
+  80% {
+    transform: translate(3px, -2px);
+  }
+}
+/* Le « ! » jaune des ennemis du jeu, au claquement */
+.js:not(.rm) .bang {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 50%;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  border: 5px solid var(--outline);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff59a, var(--gold) 60%, var(--gold-deep));
+  font-family: var(--display);
+  font-size: 62px;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 0.12em var(--outline);
+  paint-order: stroke fill;
+  opacity: 0;
+  transform: scale(0.3);
+  pointer-events: none;
+}
+.marche-stage.is-shut .bang {
+  animation: bang 0.6s var(--pop) both;
+}
+@keyframes bang {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+/* Les chiffres de dégâts du jeu, quand on tape un seigneur */
+.hit {
+  position: absolute;
+  z-index: 7;
+  pointer-events: none;
+  font-family: var(--display);
+  font-size: 40px;
+  color: #ffe45c;
+  -webkit-text-stroke: 0.14em var(--outline);
+  paint-order: stroke fill;
+  animation: hit 0.8s var(--ease) forwards;
+}
+@keyframes hit {
+  0% {
+    transform: translate(-50%, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(-50%, -18px) scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -70px) scale(1);
+    opacity: 0;
+  }
+}
+.lord-figure.is-hit {
+  animation: flash 0.18s linear !important;
+}
+@keyframes flash {
+  50% {
+    filter: brightness(3) drop-shadow(0 10px 0 rgba(0, 0, 0, 0.45));
+    transform: translateX(6px);
+  }
+}
+
+/* ─────────────── Les modes ─────────────── */
+
+.tiers {
+  max-width: var(--max);
+  margin: 32px auto 0;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.tiers li {
+  position: relative;
+  padding: 16px 14px 14px;
+  border: 3px solid var(--outline);
+  border-radius: 14px;
+  background: linear-gradient(var(--parch-hi), var(--parch-lo));
+  box-shadow:
+    inset 0 6px 0 var(--t),
+    0 5px 0 rgba(59, 36, 22, 0.35);
+}
+.tiers li + li::before {
+  content: '›';
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--display);
+  font-size: 22px;
+  color: var(--ink-soft);
+}
+.tiers b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 21px;
+  color: var(--ink);
+}
+.tiers span {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.tiers li:last-child {
+  background: linear-gradient(#2a2430, #101014);
+  box-shadow:
+    inset 0 0 0 2px var(--gold-deep),
+    0 5px 0 rgba(59, 36, 22, 0.35);
+}
+.tiers li:last-child b {
+  color: var(--gold);
+}
+.tiers li:last-child span {
+  color: #cbbfd6;
+}
+.modes-grid {
+  max-width: var(--max);
+  margin: 30px auto 0;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* ─────────────── Cartes ─────────────── */
+
+.card {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border: 3px solid var(--outline);
+  border-radius: 16px;
+  background: linear-gradient(var(--parch-hi), var(--parch));
+  color: var(--ink);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+.card > img {
+  width: 110px;
+  max-height: 150px;
+  object-fit: contain;
+}
+.card > img.round {
+  border-radius: 50%;
+}
+.card p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #4a3020;
+}
+.card-dark {
+  border-color: #0d0812;
+  background: linear-gradient(var(--night-3), #1d1428);
+  color: var(--text);
+  box-shadow: 0 6px 0 #0d0812;
+}
+.card-dark p {
+  color: var(--dim);
+}
+
+/* ─────────────── Le camp ─────────────── */
+
+.camp {
+  padding: clamp(80px, 10vw, 130px) 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(123, 211, 79, 0.1), transparent 55%), var(--night);
+}
+.camp .section-head {
+  margin-bottom: 30px;
+}
+.camp-scene {
+  position: relative;
+  max-width: var(--max);
+  width: calc(100% - 2 * var(--gutter));
+  margin: 0 auto;
+  border: 3px solid var(--outline);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0d0812;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35);
+}
+.camp-scene img {
+  width: 100%;
+  aspect-ratio: 1400 / 788;
+  object-fit: cover;
+  transition: opacity 0.25s;
+}
+.camp-scene img.is-swapping {
+  opacity: 0.2;
+}
+.camp-picker {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border: 2px solid var(--gold-deep);
+  border-radius: 14px;
+  background: rgba(13, 8, 18, 0.82);
+}
+.camp-picker button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 2px solid #0d0812;
+  border-radius: 10px;
+  background: #2c2036;
+  color: var(--dim);
+  font: 700 14px/1 var(--body);
+  cursor: pointer;
+}
+.camp-picker button::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--ch);
+  vertical-align: 0.05em;
+}
+.camp-picker button[aria-pressed='true'] {
+  background: var(--parch);
+  color: var(--ink);
+  border-color: var(--outline);
+}
+.camp-cards {
+  max-width: var(--max);
+  margin: 30px auto 0;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.card-tall {
+  grid-template-columns: 1fr;
+  align-content: start;
+  text-align: left;
+}
+.card-tall > img {
+  width: auto;
+  height: 150px;
+  max-height: none;
+  justify-self: center;
+}
+.card-tall > img.wide {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 3px solid var(--outline);
+  border-radius: 10px;
+}
+
+/* ─────────────── Les secrets ─────────────── */
+
+.secrets {
+  padding: clamp(80px, 10vw, 130px) 0 clamp(60px, 7vw, 90px);
+  background:
+    radial-gradient(ellipse at 70% 10%, rgba(176, 76, 255, 0.22), transparent 55%),
+    radial-gradient(ellipse at 10% 90%, rgba(111, 224, 168, 0.08), transparent 50%), #120c19;
+}
+.secrets .section-head {
+  margin-bottom: 36px;
+}
+.feature-oub {
+  max-width: var(--max);
+  width: calc(100% - 2 * var(--gutter));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(22px, 4vw, 48px);
+  align-items: center;
+}
+.feature-oub p {
+  margin-top: 10px;
+  color: var(--dim);
+}
+.secrets-grid {
+  max-width: var(--max);
+  margin: 36px auto 0;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.secrets-grid .card {
+  border-color: #0d0812;
+  background: linear-gradient(#2c1f3b, #1d1428);
+  color: var(--text);
+  box-shadow: 0 6px 0 #0d0812;
+}
+.secrets-grid .card p {
+  color: var(--dim);
+}
+.carnet {
+  max-width: var(--max);
+  width: calc(100% - 2 * var(--gutter));
+  margin: 44px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 28px;
+  align-items: center;
+}
+.carnet p {
+  margin-top: 10px;
+  color: var(--dim);
+}
+.carnet-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.carnet-cards li {
+  transition: transform 0.3s var(--pop);
+}
+.carnet-cards li:nth-child(1) {
+  transform: rotate(-4deg);
+}
+.carnet-cards li:nth-child(3) {
+  transform: rotate(4deg);
+}
+.carnet-cards li:hover {
+  transform: translateY(-8px) rotate(0);
+}
+.carnet-cards img {
+  width: 100%;
+  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.4));
+}
+
+/* Le Bestiaire qui défile */
+.bestiary {
+  margin-top: 54px;
+  overflow: hidden;
+  border-block: 3px solid #0d0812;
+  background: linear-gradient(#2a1d38, #1a1223);
+}
+.bestiary-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px 26px;
+  padding: 18px 13px 14px;
+}
+/* Avec JS et du mouvement : une seule rangée qui défile (main.js la double pour boucler). */
+.js:not(.rm) .bestiary {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.js:not(.rm) .bestiary-row {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+.bestiary-row li {
+  height: 96px;
+  display: flex;
+  align-items: flex-end;
+}
+.bestiary-row img {
+  max-height: 96px;
+  width: auto;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.5));
+}
+.bestiary:hover .bestiary-row {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ─────────────── Les tenues ─────────────── */
+
+.outfits {
+  max-width: var(--max);
+  margin: 30px auto 0;
+  padding: 10px var(--gutter) 22px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 196px;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-soft) transparent;
+}
+.outfits li {
+  scroll-snap-align: start;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 4px;
+  padding: 12px 10px 14px;
+  border: 3px solid var(--outline);
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      color-mix(in srgb, var(--r) 30%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(var(--parch-hi), var(--parch-lo));
+  box-shadow:
+    inset 0 -6px 0 var(--r),
+    0 6px 0 rgba(59, 36, 22, 0.35);
+  text-align: center;
+}
+.outfits img {
+  height: 270px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s var(--pop);
+}
+.outfits li:hover img {
+  transform: translateY(-6px);
+}
+.outfits b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.outfits span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ─────────────── À plusieurs ─────────────── */
+
+.ensemble {
+  padding: clamp(80px, 10vw, 130px) 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(200, 55, 44, 0.16), transparent 60%), var(--night-2);
+}
+.ensemble .section-head {
+  margin-bottom: 30px;
+}
+.ensemble-grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.ensemble-grid .card {
+  grid-template-columns: 1fr;
+}
+.ensemble-grid .card > img {
+  width: auto;
+  height: 120px;
+  justify-self: center;
+}
+
+/* ─────────────── Jouer ─────────────── */
+
+.jouer {
+  position: relative;
+  padding: clamp(90px, 11vw, 150px) var(--gutter);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+.jouer-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  filter: blur(2px) brightness(0.45);
+  transform: scale(1.04);
+}
+.jouer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    var(--night-2),
+    rgba(22, 15, 29, 0.3) 30%,
+    rgba(22, 15, 29, 0.6) 80%,
+    var(--night)
+  );
+}
+.jouer-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.jouer .lead {
+  margin: 16px auto 0;
+  color: #efe6f3;
+}
+.jouer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+.jouer-note {
+  margin: 16px auto 0;
+  max-width: 56ch;
+  font-size: 14px;
+  color: var(--dim);
+}
+.install {
+  margin-top: 48px;
+  padding: 26px clamp(18px, 3vw, 32px) 22px;
+  border: 3px solid var(--outline);
+  border-radius: 18px;
+  background: linear-gradient(var(--parch-hi), var(--parch));
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4);
+}
+.install > p {
+  margin-top: 8px;
+  color: #4a3020;
+}
+.install-steps {
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.install-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 34px 14px 14px;
+  border: 2px solid var(--ink-soft);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.install-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 12px;
+  top: -14px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--outline);
+  border-radius: 50%;
+  background: var(--gold);
+  font-family: var(--display);
+  font-size: 19px;
+  color: #fff;
+  -webkit-text-stroke: 0.14em var(--outline);
+  paint-order: stroke fill;
+}
+.install-steps b {
+  display: block;
+  color: var(--ink);
+}
+.install-steps span {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.install-note {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--ink-soft) !important;
+}
+.keys {
+  margin-top: 26px;
+  font-size: 14px;
+  color: var(--dim);
+}
+kbd {
+  display: inline-block;
+  min-width: 1.8em;
+  padding: 0.1em 0.45em;
+  font: 700 0.9em/1.35 var(--body);
+  color: var(--ink);
+  background: linear-gradient(#fffaf0, #eadbb4);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+/* ─────────────── Pied de page ─────────────── */
+
+.foot {
+  padding: 40px var(--gutter) calc(40px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  background: #0d0812;
+  color: var(--dim);
+  font-size: 14px;
+}
+.foot img {
+  width: 140px;
+  opacity: 0.85;
+}
+.foot-small {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* ─────────────── Apparitions ─────────────── */
+
+.js:not(.rm) [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.7s var(--ease);
+}
+.js:not(.rm) .shot-tilt[data-reveal] {
+  transform: translateY(26px) rotate(-1.2deg);
+}
+.js:not(.rm) [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+.js:not(.rm) .shot-tilt[data-reveal].is-in {
+  transform: rotate(-1.2deg);
+}
+
+/* ─────────────── Mises en page étroites ─────────────── */
+
+@media (max-width: 1180px) {
+  .nav-links {
+    display: none;
+  }
+  .hud {
+    margin-left: auto;
+  }
+  .moves,
+  .camp-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .recit-grid {
+    grid-template-columns: 1fr;
+  }
+  .recit-erynd img {
+    max-width: 220px;
+  }
+  .powers,
+  .feature-oub,
+  .carnet {
+    grid-template-columns: 1fr;
+  }
+  .tiers {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tiers li + li::before {
+    display: none;
+  }
+  .modes-grid,
+  .secrets-grid,
+  .ensemble-grid {
+    grid-template-columns: 1fr;
+  }
+  .lord {
+    grid-template-columns: 1fr;
+  }
+  .lord-figure {
+    max-height: 300px;
+  }
+
+  /* La Marche sur téléphone : la carte en haut, le panneau du chapitre dessous */
+  .js:not(.rm) .marche-map > img,
+  .js:not(.rm) .marche-route {
+    top: 0;
+  }
+  .js:not(.rm) .marche-stage::after {
+    background:
+      linear-gradient(0deg, var(--night) 0%, var(--night) 46%, rgba(22, 15, 29, 0) 66%),
+      linear-gradient(180deg, var(--night) 0, rgba(22, 15, 29, 0) 16%);
+  }
+  .js:not(.rm) .chapters {
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    top: auto;
+    bottom: 16px;
+    height: 60%;
+  }
+  .js:not(.rm) .marche-steps {
+    top: calc(var(--nav-h) + 10px);
+    bottom: auto;
+    right: 50%;
+    transform: translateX(50%);
+  }
+  .js:not(.rm) .marche-steps {
+    gap: 4px;
+  }
+  .marche-steps li {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+    border-width: 2px;
+  }
+  .marche-steps li.is-lord {
+    width: 18px;
+    height: 18px;
+    margin: 5px 3px;
+    border-radius: 4px;
+  }
+
+  /* Les seigneurs sur téléphone : la figure en haut, le texte dessous */
+  .js:not(.rm) .lord {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(var(--nav-h) + 10px) var(--gutter) 64px;
+  }
+  .js:not(.rm) .lord-figure {
+    position: absolute;
+    top: calc(var(--nav-h) + 6px);
+    right: 4%;
+    max-height: 38svh;
+    max-width: 70%;
+    object-fit: contain;
+    z-index: -1;
+  }
+  .js:not(.rm) .lord::before {
+    background:
+      linear-gradient(180deg, rgba(13, 8, 18, 0.9) 0%, rgba(13, 8, 18, 0) 24%),
+      radial-gradient(
+        ellipse at 70% 22%,
+        color-mix(in srgb, var(--ch) 35%, transparent),
+        transparent 55%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(13, 8, 18, 0.97) 0%,
+        rgba(13, 8, 18, 0.9) 50%,
+        rgba(13, 8, 18, 0.25) 80%
+      );
+  }
+  .js:not(.rm) .lord-victory::before {
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(246, 195, 67, 0.22), transparent 60%),
+      linear-gradient(
+        0deg,
+        rgba(13, 8, 18, 0.95) 0%,
+        rgba(13, 8, 18, 0.7) 45%,
+        rgba(13, 8, 18, 0) 75%
+      );
+  }
+  .js:not(.rm) .lord-body {
+    padding: 0;
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --nav-h: 58px;
+  }
+  body {
+    font-size: 16px;
+  }
+  .nav {
+    gap: 10px;
+  }
+  .nav-brand span {
+    display: none;
+  }
+  .hud {
+    padding: 4px 10px 5px;
+    gap: 6px;
+  }
+  .hud-ch {
+    min-width: 0;
+    max-width: 8.5em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero {
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 32px;
+    align-items: start;
+  }
+  .hero-media,
+  .hero-media img {
+    position: relative;
+    inset: auto;
+    height: auto;
+  }
+  .hero-media {
+    margin: 0 calc(-1 * var(--gutter));
+    width: auto;
+    display: block;
+  }
+  .hero-media img {
+    width: 100%;
+    aspect-ratio: 900 / 736;
+    object-position: 0 0;
+  }
+  .hero-shade {
+    background: linear-gradient(0deg, var(--night) 0%, var(--night) 40%, rgba(22, 15, 29, 0) 58%);
+  }
+  .hero-content {
+    margin-top: -150px;
+  }
+  .hero .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(22, 15, 29, 0.78);
+  }
+  .hero-lead {
+    font-size: 16px;
+  }
+  .btn-xl {
+    font-size: 25px;
+    padding: 12px 34px;
+  }
+  .hero-actions .btn {
+    flex: 1 1 auto;
+  }
+  .moves,
+  .camp-cards {
+    grid-template-columns: 1fr;
+  }
+  .card-tall {
+    grid-template-columns: 96px 1fr;
+  }
+  .card-tall > img,
+  .card-tall > img.wide {
+    width: 96px;
+    height: 120px;
+    object-fit: contain;
+    border: 0;
+  }
+  .card-tall > img.wide {
+    object-fit: cover;
+    border: 3px solid var(--outline);
+  }
+  .card {
+    grid-template-columns: 84px 1fr;
+    gap: 12px;
+    padding: 14px;
+  }
+  .card > img {
+    width: 84px;
+  }
+  .ensemble-grid .card {
+    grid-template-columns: 84px 1fr;
+  }
+  .ensemble-grid .card > img {
+    width: 84px;
+    height: auto;
+  }
+  .camp-picker {
+    position: static;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 0;
+    border-width: 2px 0 0;
+  }
+  .camp-picker button {
+    padding: 6px 9px;
+    font-size: 13px;
+  }
+  .install-steps {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .chapter article {
+    padding: 10px 14px 12px;
+  }
+  .chapter .title {
+    font-size: 25px;
+  }
+  .chapter-biomes {
+    font-size: 13px;
+  }
+  .foes {
+    height: 50px;
+    margin: 8px 0 4px;
+  }
+  .lord-epithet {
+    font-size: 17px;
+  }
+  .talk {
+    margin-top: 16px;
+    padding: 18px 14px 12px;
+  }
+  .lord-kit {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .js:not(.rm) .lord .title {
+    font-size: 34px;
+  }
+  .outfits {
+    grid-auto-columns: 168px;
+  }
+  .outfits img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hud-ch {
+    display: none;
+  }
+}
+
+/* ─────────────── Mouvement réduit ─────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .bestiary-row {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+  .bestiary-row li[aria-hidden='true'] {
+    display: none;
+  }
+}

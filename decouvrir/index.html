@@ -1,0 +1,1547 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kyridril - Erynd Var · Hack-and-slash mobile</title>
+    <meta
+      name="description"
+      content="Cinquante arènes, cinq seigneurs, un capitaine qui marche encore. Kyridril - Erynd Var est un hack-and-slash mobile en cartoon : remonte la Marche des Brumes jusqu’aux Terres Corrompues. Jouable dans le navigateur, installable sur iPhone."
+    />
+    <meta name="theme-color" content="#160f1d" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="assets/favicon-96.png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Kyridril - Erynd Var" />
+    <meta
+      property="og:description"
+      content="Cinquante arènes. Cinq seigneurs. Un capitaine qui marche encore. Hack-and-slash mobile, jouable dans le navigateur."
+    />
+    <meta property="og:image" content="assets/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Erynd Var fend une horde de gobelins, sous le logo Kyridril - Erynd Var"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kyridril - Erynd Var" />
+    <meta
+      name="twitter:description"
+      content="Cinquante arènes. Cinq seigneurs. Un capitaine qui marche encore."
+    />
+    <meta name="twitter:image" content="assets/og.jpg" />
+    <link rel="preload" href="fonts/erynd-bouton.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      // Avant le premier rendu : la mise en page animée (main.js) ou statique (mouvement réduit).
+      document.documentElement.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('rm');
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+
+    <!-- ═══════════ La barre du haut : le compteur d'arènes, comme le HUD du jeu ═══════════ -->
+    <header class="nav" data-nav>
+      <a class="nav-brand" href="#top" aria-label="Erynd Var, haut de la page">
+        <img src="assets/erynd-avatar.webp" alt="" width="40" height="40" />
+        <span>Erynd Var</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#combat">Le combat</a>
+        <a href="#marche">La Marche</a>
+        <a href="#modes">Héroïque</a>
+        <a href="#camp">Le camp</a>
+        <a href="#secrets">Secrets</a>
+        <a href="#ensemble">À plusieurs</a>
+      </nav>
+      <p class="hud" aria-hidden="true">
+        <span class="hud-label">Arène</span>
+        <span class="hud-num"><b data-arena>01</b>/50</span>
+        <span class="hud-ch" data-chapter>Les Brumes</span>
+      </p>
+      <a
+        class="btn btn-play btn-sm"
+        href="https://floflow87.github.io/Kyridril-Erynd-Var/"
+        data-play
+        >Jouer</a
+      >
+      <span class="hud-bar" aria-hidden="true"><i data-bar></i></span>
+    </header>
+
+    <main id="contenu">
+      <!-- ═══════════ Bannière ═══════════ -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <picture class="hero-media">
+          <source
+            media="(max-width: 700px)"
+            srcset="assets/hero-900.webp"
+            width="900"
+            height="736"
+          />
+          <img
+            src="assets/hero-1672.webp"
+            alt="Erynd Var, cape rouge au vent, fauche une bande de gobelins d’un coup d’épée enflammé, dans une vallée de printemps"
+            width="1672"
+            height="941"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Hack-and-slash mobile · en paysage</p>
+          <h1 id="hero-title" class="hero-logo">
+            <img src="assets/logo.webp" alt="Kyridril - Erynd Var" width="880" height="498" />
+          </h1>
+          <p class="hero-tagline title">
+            Cinquante arènes. Cinq seigneurs. <span>Un capitaine qui marche encore.</span>
+          </p>
+          <p class="hero-lead">
+            Erynd Var, capitaine usé du Lion d’Or, remonte la Marche des Brumes jusqu’aux Terres
+            Corrompues. Chaque arène se ferme derrière toi et ne s’ouvre qu’une fois vidée.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn btn-play btn-xl"
+              href="https://floflow87.github.io/Kyridril-Erynd-Var/"
+              data-play
+              >Jouer</a
+            >
+            <a class="btn btn-ghost" href="#installer">Installer sur iPhone</a>
+          </div>
+          <p class="hero-note">Dans ton navigateur, sans compte · hors ligne une fois installé</p>
+        </div>
+        <ul class="hero-stats" aria-label="En bref">
+          <li><b>50</b> arènes</li>
+          <li><b>5</b> chapitres</li>
+          <li><b>5</b> seigneurs</li>
+          <li><b>5</b> modes de difficulté</li>
+        </ul>
+      </section>
+
+      <!-- ═══════════ Le récit ═══════════ -->
+      <section class="recit parch" id="recit" aria-labelledby="recit-title">
+        <div class="recit-grid">
+          <figure class="recit-erynd" data-reveal>
+            <img
+              src="assets/erynd-debout.webp"
+              alt="Erynd Var debout, l’épée basse, dans sa tenue de Veilleur de Valemont : acier sombre et cape rouge"
+              width="520"
+              height="969"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="recit-text">
+            <p class="eyebrow">Le récit</p>
+            <h2 id="recit-title" class="title">Cent treize noms sur un bouclier</h2>
+            <p class="lead">
+              La guerre est terminée depuis six ans. Pourtant, dans les terres occidentales de
+              Kyridril, des villages disparaissent et les anciennes routes ne mènent plus nulle
+              part.
+            </p>
+            <p>
+              Erynd Var marche seul, portant sur son bouclier les noms de cent treize soldats qu’il
+              n’a pas pu sauver. Au-delà des brumes, quelque chose s’éveille sous les racines.
+              Chaque chapitre s’ouvre sur sa carte et se ferme sur son épilogue ; chaque seigneur
+              abattu laisse un indice de plus sur ce qui attend au bout de la route.
+            </p>
+            <blockquote class="said">
+              <p>
+                « Encore une nuit. Encore une route. C’est déjà davantage que ce que certains ont
+                eu. »
+              </p>
+              <footer>Erynd, au camp</footer>
+            </blockquote>
+            <figure class="shot shot-tilt" data-reveal>
+              <img
+                src="assets/recit-chapitre-3.webp"
+                alt="La carte du chapitre III dans le jeu : « Les Terres Brûlées - Les guerres qui ne meurent jamais », et son récit"
+                width="1100"
+                height="507"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ Le combat ═══════════ -->
+      <section class="combat" id="combat" aria-labelledby="combat-title">
+        <div class="section-head">
+          <p class="eyebrow">Le combat</p>
+          <h2 id="combat-title" class="title">Lire, esquiver, frapper</h2>
+          <p class="lead">
+            Un joystick sous le pouce gauche, l’épée sous le pouce droit. Un « ! » jaune annonce
+            chaque attaque ennemie, les zones et les charges se dessinent au sol avant de frapper :
+            à toi de lire la mêlée.
+          </p>
+        </div>
+        <figure class="shot shot-wide" data-reveal>
+          <img
+            src="assets/combat-25.webp"
+            alt="Arène 25, le Champ de Bataille : Erynd déchaîne le Tourbillon d’Acier au milieu des déserteurs, les dégâts jaillissent en chiffres"
+            width="1200"
+            height="620"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Arène 25, le Champ de Bataille : le Tourbillon d’Acier au cœur de la mêlée.
+          </figcaption>
+        </figure>
+
+        <div class="moves">
+          <article class="move" data-reveal>
+            <img src="assets/bouton-epee.webp" alt="" width="128" height="138" loading="lazy" />
+            <h3 class="title">Le combo</h3>
+            <p>
+              Trois coups : taille, revers, puis le coup lourd au-dessus de la tête, qui repousse
+              loin et interrompt ce que les coups légers n’interrompent pas. Dès l’Épée de niveau 4,
+              maintiens pour charger un coup presque trois fois plus lourd.
+            </p>
+          </article>
+          <article class="move" data-reveal>
+            <img src="assets/bouton-roulade.webp" alt="" width="128" height="122" loading="lazy" />
+            <h3 class="title">La roulade</h3>
+            <p>
+              Elle traverse les ennemis, annule un coup en cours et te rend intouchable un instant.
+              La bonne roulade évite chaque attaque d’un seigneur, coins compris.
+            </p>
+          </article>
+          <article class="move" data-reveal>
+            <img src="assets/bouton-bouclier.webp" alt="" width="128" height="122" loading="lazy" />
+            <h3 class="title">Le bouclier</h3>
+            <p>
+              Gagné en route, du bois jusqu’au Soleil. Au camp, choisis ta défense : la roulade, ou
+              la garde levée, qui arrête les coups de face et pare celui qui tombe juste après.
+            </p>
+            <ul class="shields" aria-label="Quelques boucliers">
+              <li>
+                <img
+                  src="assets/bouclier-bouclier-de-bois.webp"
+                  alt="Bouclier de bois"
+                  width="96"
+                  height="100"
+                  loading="lazy"
+                />
+              </li>
+              <li>
+                <img
+                  src="assets/bouclier-rondache-de-fer.webp"
+                  alt="Rondache de fer"
+                  width="96"
+                  height="99"
+                  loading="lazy"
+                />
+              </li>
+              <li>
+                <img
+                  src="assets/bouclier-ecu-d-acier.webp"
+                  alt="Écu d’acier"
+                  width="96"
+                  height="143"
+                  loading="lazy"
+                />
+              </li>
+              <li>
+                <img
+                  src="assets/bouclier-pavois-runique.webp"
+                  alt="Pavois runique"
+                  width="96"
+                  height="173"
+                  loading="lazy"
+                />
+              </li>
+              <li>
+                <img
+                  src="assets/bouclier-bouclier-du-soleil.webp"
+                  alt="Bouclier du Soleil"
+                  width="96"
+                  height="97"
+                  loading="lazy"
+                />
+              </li>
+            </ul>
+          </article>
+          <article class="move" data-reveal>
+            <img src="assets/bouton-arc.webp" alt="" width="128" height="161" loading="lazy" />
+            <h3 class="title">L’arc</h3>
+            <p>
+              Valeor s’en occupe aussi, dans son carquois : ses flèches, par dix, et ses niveaux. De
+              quoi frapper de loin.
+            </p>
+          </article>
+        </div>
+
+        <div class="powers" data-reveal>
+          <div class="powers-text">
+            <h3 class="title">Trois pouvoirs, un seul équipé</h3>
+            <p>
+              La jauge se remplit en abattant des ennemis et en frappant les seigneurs. Le
+              <b>Tourbillon d’Acier</b> dès le départ, la <b>Chaîne d’Éclairs</b> après le Sylvain,
+              l’<b>Égide de Givre</b> après la Reine Tisseuse. Entre les arènes, des
+              <b>bénédictions</b> au choix ; dans les recoins, des <b>reliques</b> qui restent.
+            </p>
+          </div>
+          <ul class="powers-list">
+            <li>
+              <img
+                src="assets/pouvoir-tourbillon-acier.webp"
+                alt=""
+                width="160"
+                height="166"
+                loading="lazy"
+              /><span>Tourbillon d’Acier</span>
+            </li>
+            <li>
+              <img
+                src="assets/pouvoir-chaine-eclairs.webp"
+                alt=""
+                width="160"
+                height="163"
+                loading="lazy"
+              /><span>Chaîne d’Éclairs</span>
+            </li>
+            <li>
+              <img
+                src="assets/pouvoir-egide-givre.webp"
+                alt=""
+                width="160"
+                height="169"
+                loading="lazy"
+              /><span>Égide de Givre</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ═══════════ La Marche : la carte du monde, chapitre par chapitre ═══════════ -->
+      <section class="marche" id="marche" aria-labelledby="marche-title">
+        <div class="section-head">
+          <p class="eyebrow">La Marche</p>
+          <h2 id="marche-title" class="title">Cinquante arènes, cinq chapitres</h2>
+          <p class="lead">
+            À l’entrée, les issues se ferment et les ennemis arrivent par vagues. La dernière vague
+            tombée, un portail mène à l’arène suivante. Une bénédiction toutes les trois arènes, une
+            halte toutes les cinq : continuer, ou rentrer au camp sans rien perdre de ton or. La
+            dixième arène de chaque chapitre est un antre : son seigneur parle avant de frapper,
+            puis change de rythme à chaque cran de sa jauge.
+          </p>
+        </div>
+
+        <div class="marche-track" data-marche>
+          <div class="marche-stage">
+            <div class="marche-map" aria-hidden="true" data-map>
+              <img
+                src="assets/carte-1100.webp"
+                srcset="assets/carte-1100.webp 1100w, assets/carte-1920.webp 1920w"
+                sizes="(max-width: 900px) 200vw, 130vw"
+                alt=""
+                width="1920"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+              />
+              <svg class="marche-route" viewBox="0 0 1600 900" preserveAspectRatio="none">
+                <path
+                  data-route
+                  d="M272 558 C 420 470, 560 330, 688 198 S 900 420, 960 540 S 1150 470, 1250 450 S 1380 300, 1392 198"
+                />
+              </svg>
+              <span class="marche-pin" data-pin
+                ><img src="assets/erynd-avatar.webp" alt="" width="160" height="160"
+              /></span>
+            </div>
+
+            <ol class="chapters" data-chapters>
+              <li class="chapter" style="--ch: var(--c1)">
+                <article>
+                  <figure class="chapter-shot">
+                    <img
+                      src="assets/arene-02.webp"
+                      alt="Arène 2, la Forêt des Brumes : Erynd frappe un gobelin entre les arbres"
+                      width="1100"
+                      height="507"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <p class="chapter-num"><span>Chapitre I</span> Arènes 1 à 10</p>
+                  <h3 class="title">Les Brumes</h3>
+                  <p class="chapter-sub">Là où la forêt se souvient</p>
+                  <p class="chapter-biomes">
+                    Forêt des Brumes · Galeries Oubliées · Plaines Désolées
+                  </p>
+                  <ul class="foes" aria-label="Quelques ennemis du chapitre">
+                    <li>
+                      <img
+                        src="assets/foe-goblin.webp"
+                        alt="Gobelin des brumes"
+                        title="Gobelin des brumes"
+                        width="160"
+                        height="174"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-wolf.webp"
+                        alt="Loup des brumes"
+                        title="Loup des brumes"
+                        width="160"
+                        height="93"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-skeleton.webp"
+                        alt="Squelette"
+                        title="Squelette"
+                        width="160"
+                        height="168"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-ogre.webp"
+                        alt="Ogre corrompu"
+                        title="Ogre corrompu"
+                        width="160"
+                        height="126"
+                        loading="lazy"
+                      />
+                    </li>
+                  </ul>
+                  <p class="chapter-boss">
+                    Au bout : <b>le Sylvain Corrompu</b>, au Cœur Sylvestre
+                  </p>
+                </article>
+              </li>
+              <li class="chapter" style="--ch: var(--c2)">
+                <article>
+                  <figure class="chapter-shot">
+                    <img
+                      src="assets/arene-12.webp"
+                      alt="Arène 12, les Grottes de Cristal : le Tourbillon d’Acier d’Erynd au milieu des kobolds"
+                      width="1100"
+                      height="507"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <p class="chapter-num"><span>Chapitre II</span> Arènes 11 à 20</p>
+                  <h3 class="title">Les Profondeurs</h3>
+                  <p class="chapter-sub">Ce que la pierre a englouti</p>
+                  <p class="chapter-biomes">Grottes de Cristal · Mines Inondées · Abîme Fongique</p>
+                  <ul class="foes" aria-label="Quelques ennemis du chapitre">
+                    <li>
+                      <img
+                        src="assets/foe-crystalKobold.webp"
+                        alt="Kobold de cristal"
+                        title="Kobold de cristal"
+                        width="160"
+                        height="150"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-drownedMiner.webp"
+                        alt="Mineur noyé"
+                        title="Mineur noyé"
+                        width="160"
+                        height="237"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-sporeSpitter.webp"
+                        alt="Cracheur de spores"
+                        title="Cracheur de spores"
+                        width="160"
+                        height="188"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-shroomTroll.webp"
+                        alt="Troll champignon"
+                        title="Troll champignon"
+                        width="160"
+                        height="165"
+                        loading="lazy"
+                      />
+                    </li>
+                  </ul>
+                  <p class="chapter-boss">
+                    Au bout : <b>la Reine Tisseuse</b>, dans la Fosse aux Toiles
+                  </p>
+                </article>
+              </li>
+              <li class="chapter" style="--ch: var(--c3)">
+                <article>
+                  <figure class="chapter-shot">
+                    <img
+                      src="assets/arene-28.webp"
+                      alt="Arène 28, le Marais de Lave : Erynd tourne au milieu des brutes d’obsidienne, la lave aux portes"
+                      width="1100"
+                      height="507"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <p class="chapter-num"><span>Chapitre III</span> Arènes 21 à 30</p>
+                  <h3 class="title">Les Terres Brûlées</h3>
+                  <p class="chapter-sub">Les guerres qui ne meurent jamais</p>
+                  <p class="chapter-biomes">Forêt Calcinée · Champ de Bataille · Marais de Lave</p>
+                  <ul class="foes" aria-label="Quelques ennemis du chapitre">
+                    <li>
+                      <img
+                        src="assets/foe-emberImp.webp"
+                        alt="Diablotin des braises"
+                        title="Diablotin des braises"
+                        width="160"
+                        height="173"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-deserter.webp"
+                        alt="Déserteur"
+                        title="Déserteur"
+                        width="160"
+                        height="207"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-salamander.webp"
+                        alt="Salamandre"
+                        title="Salamandre"
+                        width="160"
+                        height="90"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-magmaGolem.webp"
+                        alt="Golem de magma"
+                        title="Golem de magma"
+                        width="160"
+                        height="128"
+                        loading="lazy"
+                      />
+                    </li>
+                  </ul>
+                  <p class="chapter-boss">Au bout : <b>Gorvak le Fléau</b>, au Fort des Pillards</p>
+                </article>
+              </li>
+              <li class="chapter" style="--ch: var(--c4)">
+                <article>
+                  <figure class="chapter-shot">
+                    <img
+                      src="assets/arene-33.webp"
+                      alt="Arène 33, le Cimetière des Cendres : la crypte maudite relève ses morts autour d’Erynd"
+                      width="1100"
+                      height="507"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <p class="chapter-num"><span>Chapitre IV</span> Arènes 31 à 40</p>
+                  <h3 class="title">Les Cendres</h3>
+                  <p class="chapter-sub">Le nom des disparus</p>
+                  <p class="chapter-biomes">Cimetière des Cendres · Catacombes · Cité des Ronces</p>
+                  <ul class="foes" aria-label="Quelques ennemis du chapitre">
+                    <li>
+                      <img
+                        src="assets/foe-graveRobber.webp"
+                        alt="Pilleur de tombes"
+                        title="Pilleur de tombes"
+                        width="160"
+                        height="163"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-ashWraith.webp"
+                        alt="Spectre de cendres"
+                        title="Spectre de cendres"
+                        width="160"
+                        height="139"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-candleWitch.webp"
+                        alt="Sorcière aux chandelles"
+                        title="Sorcière aux chandelles"
+                        width="160"
+                        height="186"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-boneColossus.webp"
+                        alt="Colosse d’os"
+                        title="Colosse d’os"
+                        width="160"
+                        height="163"
+                        loading="lazy"
+                      />
+                    </li>
+                  </ul>
+                  <p class="chapter-boss">
+                    Au bout : <b>Morvane la Nécromancienne</b>, dans la Nécropole des Cendres
+                  </p>
+                </article>
+              </li>
+              <li class="chapter" style="--ch: var(--c5)">
+                <article>
+                  <figure class="chapter-shot">
+                    <img
+                      src="assets/arene-42.webp"
+                      alt="Arène 42, les Terres Corrompues : cristaux violets et chevaliers flétris"
+                      width="1100"
+                      height="507"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <p class="chapter-num"><span>Chapitre V</span> Arènes 41 à 50</p>
+                  <h3 class="title">La Corruption</h3>
+                  <p class="chapter-sub">Le dernier rempart</p>
+                  <p class="chapter-biomes">
+                    Terres Corrompues · Forteresse Effondrée · Faille du Néant
+                  </p>
+                  <ul class="foes" aria-label="Quelques ennemis du chapitre">
+                    <li>
+                      <img
+                        src="assets/foe-blightKnight.webp"
+                        alt="Chevalier flétri"
+                        title="Chevalier flétri"
+                        width="160"
+                        height="171"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-gargoyle.webp"
+                        alt="Gargouille"
+                        title="Gargouille"
+                        width="160"
+                        height="145"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-voidCaster.webp"
+                        alt="Mage du Néant"
+                        title="Mage du Néant"
+                        width="160"
+                        height="199"
+                        loading="lazy"
+                      />
+                    </li>
+                    <li>
+                      <img
+                        src="assets/foe-abyssTitan.webp"
+                        alt="Titan de l’abîme"
+                        title="Titan de l’abîme"
+                        width="160"
+                        height="156"
+                        loading="lazy"
+                      />
+                    </li>
+                  </ul>
+                  <p class="chapter-boss">
+                    Au bout : <b>le Guerrier Corrompu</b>, au Bastion Corrompu
+                  </p>
+                </article>
+              </li>
+            </ol>
+            <h3 class="lords-head title" id="seigneurs">Les cinq seigneurs</h3>
+            <ol class="lords-list" aria-labelledby="seigneurs">
+              <li class="lord" style="--ch: var(--c1)">
+                <img
+                  class="lord-bg"
+                  src="assets/boss-10.webp"
+                  alt=""
+                  width="1200"
+                  height="553"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="lord-body">
+                  <p class="lord-arena">Arène 10 · Cœur Sylvestre</p>
+                  <h3 class="title">Le Sylvain Corrompu</h3>
+                  <p class="lord-epithet">Le Gardien aux racines noires</p>
+                  <blockquote class="talk">
+                    <p class="talk-name">Le Sylvain Corrompu</p>
+                    <p class="talk-line" data-line>
+                      « J’ai gardé cette forêt avant la naissance de vos rois. Étranger, pourquoi
+                      viens-tu troubler mon dernier sommeil ? »
+                    </p>
+                  </blockquote>
+                  <p class="lord-kit">
+                    Des racines jaillissent du sol en ligne, des volées d’épines, puis un anneau de
+                    racines autour de lui.
+                  </p>
+                </div>
+                <img
+                  class="lord-figure"
+                  src="assets/seigneur-sylvan.webp"
+                  alt="Le Sylvain Corrompu, un géant d’écorce aux veines violettes"
+                  width="544"
+                  height="760"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+              <li class="lord" style="--ch: var(--c2)">
+                <img
+                  class="lord-bg"
+                  src="assets/boss-20.webp"
+                  alt=""
+                  width="1200"
+                  height="553"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="lord-body">
+                  <p class="lord-arena">Arène 20 · Fosse aux Toiles</p>
+                  <h3 class="title">La Reine Tisseuse</h3>
+                  <p class="lord-epithet">La Mère des mille fils</p>
+                  <blockquote class="talk">
+                    <p class="talk-name">La Reine Tisseuse</p>
+                    <p class="talk-line" data-line>
+                      « Un autre voyageur… Tous ceux qui entrent dans ma fosse finissent par
+                      appartenir à ma toile. »
+                    </p>
+                  </blockquote>
+                  <p class="lord-kit">
+                    Elle bondit, charge, crache son venin : chaque jet manqué laisse une toile qui
+                    t’englue.
+                  </p>
+                </div>
+                <img
+                  class="lord-figure"
+                  src="assets/seigneur-weaver.webp"
+                  alt="La Reine Tisseuse, araignée géante violette au crâne blanc"
+                  width="790"
+                  height="760"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+              <li class="lord" style="--ch: var(--c3)">
+                <img
+                  class="lord-bg"
+                  src="assets/boss-30.webp"
+                  alt=""
+                  width="1200"
+                  height="553"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="lord-body">
+                  <p class="lord-arena">Arène 30 · Fort des Pillards</p>
+                  <h3 class="title">Gorvak le Fléau</h3>
+                  <p class="lord-epithet">Le Seigneur des terres brûlées</p>
+                  <blockquote class="talk">
+                    <p class="talk-name">Gorvak le Fléau</p>
+                    <p class="talk-line" data-line>
+                      « Un soldat de Kyridril ? J’ai vu ton royaume à genoux ! Et maintenant, c’est
+                      mon tour de prendre ce qui reste ! »
+                    </p>
+                  </blockquote>
+                  <p class="lord-kit">
+                    Son fléau balaie large, ses haches volent par trois, ses pots de feu embrasent
+                    le sol.
+                  </p>
+                </div>
+                <img
+                  class="lord-figure"
+                  src="assets/seigneur-gorvak.webp"
+                  alt="Gorvak le Fléau, nain trapu casqué de cornes, bouclier au crâne et fléau d’armes"
+                  width="686"
+                  height="760"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+              <li class="lord" style="--ch: var(--c4)">
+                <img
+                  class="lord-bg"
+                  src="assets/boss-40.webp"
+                  alt=""
+                  width="1200"
+                  height="553"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="lord-body">
+                  <p class="lord-arena">Arène 40 · Nécropole des Cendres</p>
+                  <h3 class="title">Morvane la Nécromancienne</h3>
+                  <p class="lord-epithet">La Reine des noms perdus</p>
+                  <blockquote class="talk">
+                    <p class="talk-name">Morvane la Nécromancienne</p>
+                    <p class="talk-line" data-line>
+                      « Erynd Var… Je connais cent treize noms que tu n’as jamais réussi à oublier.
+                      Veux-tu entendre leurs voix ? »
+                    </p>
+                  </blockquote>
+                  <p class="lord-kit">
+                    Elle se téléporte, lance ses crânes en rafales, relève les morts et trace ses
+                    motifs au sol.
+                  </p>
+                </div>
+                <img
+                  class="lord-figure"
+                  src="assets/seigneur-morvane.webp"
+                  alt="Morvane la Nécromancienne, en robe violette, un bâton au crâne et une flamme verte à la main"
+                  width="460"
+                  height="760"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+              <li class="lord" style="--ch: var(--c5)">
+                <img
+                  class="lord-bg"
+                  src="assets/boss-50.webp"
+                  alt=""
+                  width="1200"
+                  height="553"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="lord-body">
+                  <p class="lord-arena">Arène 50 · Bastion Corrompu</p>
+                  <h3 class="title">Le Guerrier Corrompu</h3>
+                  <p class="lord-epithet">Le Rempart sans âme</p>
+                  <blockquote class="talk">
+                    <p class="talk-name">Le Guerrier Corrompu</p>
+                    <p class="talk-line" data-line>
+                      « Cent vingt soldats. Sept survivants. Un capitaine qui marche encore.
+                      Pourquoi es-tu le dernier à porter leur histoire ? »
+                    </p>
+                  </blockquote>
+                  <p class="lord-kit">
+                    Trois phases, et tout à la fois : combo, bond, charge, invocations, pics de
+                    corruption.
+                  </p>
+                </div>
+                <img
+                  class="lord-figure"
+                  src="assets/seigneur-corruptedWarrior.webp"
+                  alt="Le Guerrier Corrompu, armure d’argent et cape violette, le heaume fermé"
+                  width="523"
+                  height="760"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+              <li class="lord lord-victory" style="--ch: var(--gold)">
+                <img
+                  class="lord-bg"
+                  src="assets/victoire-1400.webp"
+                  alt=""
+                  width="1400"
+                  height="788"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="lord-body">
+                  <p class="lord-arena">Arène 50 · la Marche gagnée</p>
+                  <h3 class="title">Victoire</h3>
+                  <p class="lord-epithet">Le récit du voyage d’Erynd, puis la route continue</p>
+                  <blockquote class="talk talk-erynd">
+                    <p class="talk-name">Épilogue</p>
+                    <p class="talk-line" data-line>
+                      « Il n’avait pas trouvé toutes les réponses. Mais pour la première fois, il
+                      savait où chercher. »
+                    </p>
+                  </blockquote>
+                </div>
+              </li>
+            </ol>
+            <div class="gates" aria-hidden="true">
+              <i class="gate gate-l"></i><i class="gate gate-r"></i>
+            </div>
+            <span class="bang" aria-hidden="true">!</span>
+            <ol class="marche-steps" aria-hidden="true">
+              <li>I</li>
+              <li class="is-lord">10</li>
+              <li>II</li>
+              <li class="is-lord">20</li>
+              <li>III</li>
+              <li class="is-lord">30</li>
+              <li>IV</li>
+              <li class="is-lord">40</li>
+              <li>V</li>
+              <li class="is-lord">50</li>
+              <li class="is-win">★</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ Après la victoire : les modes ═══════════ -->
+      <section class="modes parch" id="modes" aria-labelledby="modes-title">
+        <div class="section-head">
+          <p class="eyebrow">Après la victoire</p>
+          <h2 id="modes-title" class="title">La marche héroïque</h2>
+          <p class="lead">
+            La même campagne, en quatre modes de plus en plus durs : ennemis et seigneurs plus
+            résistants, plus forts, plus agressifs, et plus d’or. Chaque mode gagné ouvre le
+            suivant.
+          </p>
+        </div>
+        <ol class="tiers" data-reveal>
+          <li style="--t: #aeb3ba"><b>Ordinaire</b><span>la Marche</span></li>
+          <li style="--t: #a86bff"><b>Héroïque</b><span>deux barres de vie aux seigneurs</span></li>
+          <li style="--t: #f6c343"><b>Champion</b><span>Koda peut te rejoindre</span></li>
+          <li style="--t: #cd7f45"><b>Légendaire</b><span>trois barres de vie</span></li>
+          <li style="--t: #101014"><b>Master God</b><span>quatre barres de vie</span></li>
+        </ol>
+        <div class="modes-grid">
+          <article class="card" data-reveal>
+            <img
+              src="assets/koda.webp"
+              alt="Koda, le chien gris-loup au collier rouge, assis sous la lune"
+              width="300"
+              height="457"
+              loading="lazy"
+            />
+            <div>
+              <h3 class="title">Koda</h3>
+              <p>
+                Le chien du camp. Fais tomber un seigneur en Champion ou plus dur : il te suit
+                partout, jusque dans l’arène.
+              </p>
+            </div>
+          </article>
+          <article class="card" data-reveal>
+            <img
+              src="assets/erynd-avatar.webp"
+              alt=""
+              width="160"
+              height="160"
+              loading="lazy"
+              class="round"
+            />
+            <div>
+              <h3 class="title">Niveau 1 à 100</h3>
+              <p>
+                Ton niveau se lit comme ta place dans les 250 arènes des cinq modes : un titre, le
+                cadre de ton médaillon et une bourse d’or tous les cinq niveaux. Le niveau 100 ne
+                s’obtient qu’en Master God.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══════════ Le camp ═══════════ -->
+      <section class="camp" id="camp" aria-labelledby="camp-title">
+        <div class="section-head">
+          <p class="eyebrow">Entre deux expéditions</p>
+          <h2 id="camp-title" class="title">Le camp</h2>
+          <p class="lead">
+            Le feu, la tente, Koda qui dort. À chaque feu de camp allumé sur la Marche, le décor
+            change : choisis-en un.
+          </p>
+        </div>
+        <figure class="camp-scene" data-reveal>
+          <img
+            data-camp-img
+            src="assets/camp-foret-1400.webp"
+            srcset="assets/camp-foret-800.webp 800w, assets/camp-foret-1400.webp 1400w"
+            sizes="(max-width: 1240px) 100vw, 1200px"
+            alt="Le camp d’Erynd dans la forêt : Erynd assis devant sa tente, le feu, l’établi et Koda endormi"
+            width="1400"
+            height="788"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="camp-picker" role="group" aria-label="Le décor du camp">
+            <button type="button" data-camp="foret" aria-pressed="true" style="--ch: var(--c1)">
+              Forêt
+            </button>
+            <button type="button" data-camp="cristal" aria-pressed="false" style="--ch: var(--c2)">
+              Cristal
+            </button>
+            <button type="button" data-camp="lave" aria-pressed="false" style="--ch: var(--c3)">
+              Lave
+            </button>
+            <button type="button" data-camp="cendres" aria-pressed="false" style="--ch: var(--c4)">
+              Cendres
+            </button>
+            <button
+              type="button"
+              data-camp="corruption"
+              aria-pressed="false"
+              style="--ch: var(--c5)"
+            >
+              Corruption
+            </button>
+          </div>
+        </figure>
+
+        <div class="camp-cards">
+          <article class="card card-tall" data-reveal>
+            <img
+              src="assets/valeor.webp"
+              alt="Valeor, le forgeron nain à la barbe rousse tressée, son marteau sur l’épaule"
+              width="360"
+              height="418"
+              loading="lazy"
+            />
+            <div>
+              <h3 class="title">La forge de Valeor</h3>
+              <p>
+                L’or rapporté devient force : Épée, Armure et Magie montent chacune sur dix niveaux,
+                la Magie renforce le pouvoir équipé. Ton arc passe aussi entre ses mains.
+              </p>
+            </div>
+          </article>
+          <article class="card card-tall" data-reveal>
+            <img
+              src="assets/mary.webp"
+              alt="La princesse Mary, en robe bleu nuit et or, la main tendue"
+              width="360"
+              height="514"
+              loading="lazy"
+            />
+            <div>
+              <h3 class="title">La princesse Mary</h3>
+              <p>
+                De la droite lignée du roi de Kyridril, réfugiée au camp. C’est elle qui te fait
+                visiter chaque recoin et te présente chaque nouveauté.
+              </p>
+            </div>
+          </article>
+          <article class="card card-tall" data-reveal>
+            <img
+              src="assets/sanctuaire-800.webp"
+              alt="Le sanctuaire : un autel blanc sous une arche dorée, des bougies"
+              width="800"
+              height="450"
+              loading="lazy"
+              class="wide"
+            />
+            <div>
+              <h3 class="title">Le sanctuaire</h3>
+              <p>
+                Fais une offrande avant de partir : une bénédiction choisie t’accompagne dès la
+                première arène.
+              </p>
+            </div>
+          </article>
+          <article class="card card-tall" data-reveal>
+            <img
+              src="assets/energie.webp"
+              alt="La carte de l’énergie : une fiole bleue frappée d’un éclair"
+              width="240"
+              height="353"
+              loading="lazy"
+            />
+            <div>
+              <h3 class="title">La carte du monde</h3>
+              <p>
+                « Explorer » ouvre la carte : Erynd va d’arène en arène, de feu de camp en feu de
+                camp. Chaque arène coûte un point d’énergie, deux pour un antre ; la jauge de dix se
+                recharge entre deux expéditions.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══════════ Les secrets ═══════════ -->
+      <section class="secrets" id="secrets" aria-labelledby="secrets-title">
+        <div class="section-head">
+          <p class="eyebrow">Hors des sentiers</p>
+          <h2 id="secrets-title" class="title">Ce que la Marche cache</h2>
+          <p class="lead">
+            Un mur qui sonne creux, une porte dans la pénombre, un village dont on a oublié le nom.
+            La route droite n’est que la moitié du voyage.
+          </p>
+        </div>
+
+        <article class="feature-oub" data-reveal>
+          <figure class="shot">
+            <img
+              src="assets/oubliettes.webp"
+              alt="Les Oubliettes, la Spirale : « Le rocher arrive ! Cache-toi dans un renfoncement », le rocher roule dans le couloir"
+              width="1000"
+              height="471"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div>
+            <h3 class="title">Les Oubliettes</h3>
+            <p>
+              À l’arène 16, un mur fissuré cède sous trois coups d’épée. Derrière : deux tombeaux
+              piégés en chaîne, le Serpent puis la Spirale, plongés dans le noir. Un rocher dévale
+              les couloirs et écrase tout ce qui n’est pas dans un renfoncement, ennemis compris. Au
+              bout, des leviers à tirer dans le bon ordre et une relique.
+            </p>
+          </div>
+        </article>
+
+        <div class="secrets-grid">
+          <article class="card" data-reveal>
+            <img src="assets/salle-secrete.webp" alt="" width="220" height="219" loading="lazy" />
+            <div>
+              <h3 class="title">Sept salles secrètes</h3>
+              <p>
+                Une porte cachée toutes les sept arènes : la Cache du Passeur, la Forge des
+                Salamandres, la Chapelle des Sans-Nom… et ce qu’elles gardent.
+              </p>
+            </div>
+          </article>
+          <article class="card" data-reveal>
+            <img src="assets/crypte.webp" alt="" width="300" height="341" loading="lazy" />
+            <div>
+              <h3 class="title">La crypte maudite</h3>
+              <p>
+                Arène 33 : tant qu’elle tient debout, sa porte s’illumine et relève deux morts
+                toutes les sept secondes. Détruis-la.
+              </p>
+            </div>
+          </article>
+          <article class="card" data-reveal>
+            <img src="assets/vaucendre-carte.webp" alt="" width="300" height="432" loading="lazy" />
+            <div>
+              <h3 class="title">Vaucendre</h3>
+              <p>
+                Un village fantôme au bord du plateau de cendres. Ses dernières âmes : Mélisse et
+                ses potions, un capitaine déchu et ses épreuves, des bandits, un rôdeur, des quêtes.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="carnet" data-reveal>
+          <div class="carnet-text">
+            <h3 class="title">Le Carnet</h3>
+            <p>
+              Tout ce que tu croises s’y inscrit : l’<b>Atlas des terres perdues</b>, le
+              <b>Bestiaire des ombres</b> et sa soixantaine de créatures, les
+              <b>Mémoires éparses</b> retrouvées en chemin. Et dans les arènes, des voyageurs à
+              rencontrer.
+            </p>
+          </div>
+          <ul class="carnet-cards">
+            <li>
+              <img
+                src="assets/carnet-atlas.webp"
+                alt="Atlas des terres perdues"
+                width="300"
+                height="511"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/carnet-bestiaire.webp"
+                alt="Bestiaire des ombres"
+                width="300"
+                height="502"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/carnet-memoires.webp"
+                alt="Mémoires éparses"
+                width="300"
+                height="498"
+                loading="lazy"
+              />
+            </li>
+          </ul>
+        </div>
+
+        <div class="bestiary" aria-label="Une partie du Bestiaire">
+          <ul class="bestiary-row" data-marquee>
+            <li>
+              <img
+                src="assets/foe-mossTroll.webp"
+                alt="Troll moussu"
+                width="160"
+                height="155"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-spider.webp"
+                alt="Araignée des galeries"
+                width="160"
+                height="118"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-goblinArcher.webp"
+                alt="Archer gobelin"
+                width="160"
+                height="152"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-cultist.webp"
+                alt="Cultiste corrompu"
+                width="160"
+                height="239"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-crystalBat.webp"
+                alt="Chauve-souris de cristal"
+                width="160"
+                height="100"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-lanternThrower.webp"
+                alt="Lanceur de lanternes"
+                width="160"
+                height="145"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-sporeling.webp"
+                alt="Sporelin"
+                width="160"
+                height="153"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-charredTreant.webp"
+                alt="Sylvanien calciné"
+                width="160"
+                height="198"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-carrionCrow.webp"
+                alt="Corbeau charognard"
+                width="160"
+                height="155"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-warOgre.webp"
+                alt="Ogre de guerre"
+                width="160"
+                height="142"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-cryptHorror.webp"
+                alt="Horreur des cryptes"
+                width="160"
+                height="172"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-ossuaryGuard.webp"
+                alt="Garde de l’ossuaire"
+                width="160"
+                height="222"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-thornRevenant.webp"
+                alt="Revenant des ronces"
+                width="160"
+                height="194"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-riftWisp.webp"
+                alt="Feu follet de la faille"
+                width="160"
+                height="170"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-siegeGolem.webp"
+                alt="Golem de siège"
+                width="160"
+                height="154"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-corruptSeer.webp"
+                alt="Voyant corrompu"
+                width="160"
+                height="180"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-thief.webp"
+                alt="Gobelin voleur"
+                width="160"
+                height="179"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/foe-hound.webp"
+                alt="Molosse corrompu"
+                width="160"
+                height="100"
+                loading="lazy"
+              />
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ═══════════ Les tenues ═══════════ -->
+      <section class="tenues parch" id="tenues" aria-labelledby="tenues-title">
+        <div class="section-head">
+          <p class="eyebrow">Apparence</p>
+          <h2 id="tenues-title" class="title">Huit tenues pour Erynd</h2>
+          <p class="lead">
+            Purement cosmétiques : ta réputation les débloque, ton or les achète. Les plus rares
+            laissent une traînée d’ombre, de braises ou de givre, et le Champion de l’Arène une aura
+            d’or.
+          </p>
+        </div>
+        <ul class="outfits" tabindex="0" aria-label="Les tenues, à faire défiler">
+          <li style="--r: #9aa3ad">
+            <img
+              src="assets/tenue-veilleur.webp"
+              alt=""
+              width="360"
+              height="671"
+              loading="lazy"
+            /><b>Veilleur de Valemont</b><span>Commune</span>
+          </li>
+          <li style="--r: #4f9be8">
+            <img src="assets/tenue-rodeur.webp" alt="" width="360" height="676" loading="lazy" /><b
+              >Rôdeur de Vaucendre</b
+            ><span>Rare</span>
+          </li>
+          <li style="--r: #a86bff">
+            <img
+              src="assets/tenue-duelliste.webp"
+              alt=""
+              width="360"
+              height="693"
+              loading="lazy"
+            /><b>Duelliste écarlate</b><span>Épique</span>
+          </li>
+          <li style="--r: #a86bff">
+            <img
+              src="assets/tenue-sentinelle.webp"
+              alt=""
+              width="360"
+              height="700"
+              loading="lazy"
+            /><b>Sentinelle d’acier</b><span>Épique</span>
+          </li>
+          <li style="--r: #f39a2b">
+            <img src="assets/tenue-ombres.webp" alt="" width="360" height="672" loading="lazy" /><b
+              >Tisseur d’ombres</b
+            ><span>Légendaire</span>
+          </li>
+          <li style="--r: #f39a2b">
+            <img src="assets/tenue-braise.webp" alt="" width="360" height="691" loading="lazy" /><b
+              >Harnois de Braise</b
+            ><span>Légendaire</span>
+          </li>
+          <li style="--r: #f39a2b">
+            <img src="assets/tenue-givre.webp" alt="" width="360" height="696" loading="lazy" /><b
+              >Garde du Givre</b
+            ><span>Légendaire</span>
+          </li>
+          <li style="--r: #f6c343">
+            <img
+              src="assets/tenue-champion.webp"
+              alt=""
+              width="360"
+              height="580"
+              loading="lazy"
+            /><b>Champion de l’Arène</b><span>Ultime</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ═══════════ À plusieurs ═══════════ -->
+      <section class="ensemble" id="ensemble" aria-labelledby="ensemble-title">
+        <div class="section-head">
+          <p class="eyebrow">En ligne</p>
+          <h2 id="ensemble-title" class="title">À plusieurs</h2>
+          <p class="lead">
+            Un pseudo suffit : ni e-mail ni mot de passe. Ta sauvegarde suit dans le nuage, tes amis
+            sont à un code près.
+          </p>
+        </div>
+        <div class="ensemble-grid">
+          <article class="card card-dark" data-reveal>
+            <img src="assets/battle-arene.webp" alt="" width="240" height="212" loading="lazy" />
+            <div>
+              <h3 class="title">La Battle</h3>
+              <p>
+                Des vagues sans fin, entre amis, tous en même temps. Un salon, une minute pour se
+                dire prêt, et des points de réputation en jeu au classement.
+              </p>
+            </div>
+          </article>
+          <article class="card card-dark" data-reveal>
+            <img src="assets/battle-embleme.webp" alt="" width="240" height="209" loading="lazy" />
+            <div>
+              <h3 class="title">La coop</h3>
+              <p>
+                La campagne à plusieurs, chacun sur son téléphone, dans la même arène et contre les
+                mêmes ennemis. À terre, on rampe : un ami peut te relever.
+              </p>
+            </div>
+          </article>
+          <article class="card card-dark" data-reveal>
+            <img src="assets/badge-social.webp" alt="" width="240" height="219" loading="lazy" />
+            <div>
+              <h3 class="title">Les échanges</h3>
+              <p>
+                Un ami à court d’énergie ? Propose-lui la tienne contre de l’or, ou l’inverse. Ce
+                que tu donnes est mis de côté jusqu’à sa réponse.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══════════ Jouer ═══════════ -->
+      <section class="jouer" id="jouer" aria-labelledby="jouer-title">
+        <img
+          class="jouer-bg"
+          src="assets/camp-corruption-800.webp"
+          alt=""
+          width="800"
+          height="450"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="jouer-inner">
+          <p class="eyebrow">Arène 1 · Forêt des Brumes</p>
+          <h2 id="jouer-title" class="title">La Marche t’attend</h2>
+          <p class="lead">
+            Le jeu tourne dans le navigateur, sur téléphone en paysage comme sur ordinateur. Pas de
+            compte à créer : ta progression se garde sur l’appareil.
+          </p>
+          <div class="jouer-actions">
+            <a
+              class="btn btn-play btn-xl"
+              href="https://floflow87.github.io/Kyridril-Erynd-Var/"
+              data-play
+              >Jouer</a
+            >
+            <a class="btn btn-ghost" href="#jouer" data-android aria-describedby="android-note">
+              <span data-android-label>Android</span>
+            </a>
+          </div>
+          <p class="jouer-note" id="android-note" data-android-note>
+            L’application Android arrive. En attendant, le jeu s’installe depuis Chrome : menu
+            « ⋮ », puis « Installer l’application ».
+          </p>
+
+          <div class="install" id="installer">
+            <h3 class="title">Sur iPhone : installe-le</h3>
+            <p>
+              Il s’ouvre en plein écran, sans la barre du navigateur, et fonctionne même hors ligne.
+            </p>
+            <ol class="install-steps">
+              <li>
+                <b>Touche « Partager »</b>
+                <span>dans la barre de Safari, ou sous « ⋯ »</span>
+              </li>
+              <li>
+                <b>Choisis « Sur l’écran d’accueil »</b>
+                <span>fais défiler la liste si besoin</span>
+              </li>
+              <li>
+                <b>Touche « Ajouter »</b>
+                <span>puis lance le jeu depuis son icône</span>
+              </li>
+            </ol>
+            <p class="install-note">
+              Le jeu installé a sa propre sauvegarde : pour y reprendre ta partie, Réglages →
+              Sauvegarde → Exporter dans Safari, puis Importer dans le jeu.
+            </p>
+          </div>
+          <p class="keys">
+            Sur ordinateur : <kbd>ZQSD</kbd> ou les flèches pour marcher, <kbd>J</kbd> pour frapper,
+            <kbd>Espace</kbd> pour rouler, <kbd>K</kbd> pour le pouvoir.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <img src="assets/volta-games.webp" alt="volta games" width="294" height="97" loading="lazy" />
+      <p>Kyridril - Erynd Var · un jeu volta games</p>
+      <p class="foot-small">
+        Toutes les images de cette page viennent du jeu. Aucun cookie, aucun traceur.
+      </p>
+    </footer>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>
